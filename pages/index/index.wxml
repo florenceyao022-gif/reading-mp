@@ -1,0 +1,267 @@
+<view class="page">
+  <view class="container">
+    <view class="card focus">
+      <text class="field-title">跟我一起朗读吧～</text>
+      <view class="step-grid">
+        <view class="step-item">
+          <image class="step-illu" lazy-load="{{false}}" src="/static/assets/steps/step-01-open-book-photo.png" mode="aspectFit" />
+          <text class="step-cap">1. 打开书拍照</text>
+        </view>
+        <view class="step-item">
+          <image class="step-illu" lazy-load="{{false}}" src="/static/assets/steps/step-02-grandma-recording.png" mode="aspectFit" />
+          <text class="step-cap">2. 课文录音</text>
+        </view>
+        <view class="step-item">
+          <image class="step-illu" lazy-load="{{false}}" src="/static/assets/steps/step-03-read-aloud.png" mode="aspectFit" />
+          <text class="step-cap">3. 大声开口读</text>
+        </view>
+        <view class="step-item">
+          <image class="step-illu" lazy-load="{{false}}" src="/static/assets/steps/step-04-checkin-success.png" mode="aspectFit" />
+          <text class="step-cap">4. 打卡成功啦～</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="field-title-row">
+        <image class="ico-step" src="/static/assets/steps/step-01-open-book-photo.png" mode="aspectFit" />
+        <text class="field-title">1. 上传课文照片</text>
+      </view>
+      <text class="help">把要读的课文，拍照上传吧～</text>
+      <view class="btn-row">
+        <button class="btn btn-green btn-has-ico flex" bindtap="onChooseImage">
+          <view class="btn-inner">
+            <image class="btn-ico" src="/static/assets/icons/icon-take-photo.png" mode="aspectFit" />
+            <text>上传</text>
+          </view>
+        </button>
+        <button
+          class="btn btn-has-ico flex {{imageData ? 'btn-danger' : 'btn-save-dim'}}"
+          bindtap="onClearToday"
+        >
+          <view class="btn-inner">
+            <image class="btn-ico" src="/static/assets/icons/icon-trash.webp" mode="aspectFit" />
+            <text>清空</text>
+          </view>
+        </button>
+      </view>
+      <image wx:if="{{imageData}}" class="preview" src="{{imageData}}" mode="widthFix" />
+      <text wx:else class="muted">暂无图片</text>
+    </view>
+
+    <view class="card">
+      <view class="field-title-row">
+        <image class="ico-step" src="/static/assets/steps/step-02-grandma-recording.png" mode="aspectFit" />
+        <text class="field-title">2. 录音识字</text>
+      </view>
+      <text class="help" wx:if="{{recoSupported}}">念一句 → 点 🔔 下一句 → 全念完点「完成」。也可直接在框里打字。</text>
+      <text class="help warn" wx:else>当前未配置同声传译插件，请仅用下方输入框打字输入课文。</text>
+      <view class="btn-row">
+        <button class="btn btn-blue btn-has-ico flex" bindtap="onStartReco" disabled="{{startDictationDisabled}}">
+          <view class="btn-inner">
+            <image class="btn-ico" src="/static/assets/icons/icon-start.png" mode="aspectFit" />
+            <text>开始</text>
+          </view>
+        </button>
+        <button class="btn btn-pink btn-has-ico flex" bindtap="onDingNext" disabled="{{dingDisabled}}">
+          <view class="btn-inner">
+            <view class="btn-ico-emoji">🔔</view>
+            <text>下一句</text>
+          </view>
+        </button>
+      </view>
+      <view class="btn-row">
+        <button class="btn btn-green btn-has-ico flex" bindtap="onFinishReco" disabled="{{finishDictationDisabled}}">
+          <view class="btn-inner">
+            <image class="btn-ico" src="/static/assets/icons/icon-recording-complete.png" mode="aspectFit" />
+            <text>完成</text>
+          </view>
+        </button>
+        <button
+          class="btn btn-has-ico flex {{lessonHasText ? 'btn-danger' : 'btn-save-dim'}}"
+          bindtap="onClearLesson"
+        >
+          <view class="btn-inner">
+            <image class="btn-ico" src="/static/assets/icons/icon-trash.webp" mode="aspectFit" />
+            <text>清空</text>
+          </view>
+        </button>
+      </view>
+      <view class="status-banner {{dictationTone}}" wx:if="{{dictationStatus}}">{{dictationStatus}}</view>
+      <button class="btn btn-outline btn-has-ico btn-edit-lesson" bindtap="onEditLesson" disabled="{{editLessonDisabled}}">
+        <view class="btn-inner">
+          <view class="btn-ico-emoji">✏️</view>
+          <text>修改</text>
+        </view>
+      </button>
+      <textarea
+        class="lesson-area"
+        value="{{lessonText}}"
+        placeholder="一行一句，例如：春天来了，小燕子飞回来。"
+        maxlength="-1"
+        adjust-position="{{true}}"
+        cursor-spacing="140"
+        show-confirm-bar="{{false}}"
+        bindinput="onLessonInput"
+        disabled="{{lessonLocked}}"
+      />
+      <view class="btn-row">
+        <button
+          class="btn btn-has-ico wide {{lessonHasText ? 'btn-green' : 'btn-save-dim'}}"
+          bindtap="onSaveLesson"
+        >
+          <view class="btn-inner">
+            <image class="btn-ico" src="/static/assets/icons/icon-save.png" mode="aspectFit" />
+            <text>保存</text>
+          </view>
+        </button>
+      </view>
+      <text class="save-hint">{{saveHint}}</text>
+    </view>
+
+    <view class="card">
+      <view class="field-title-row">
+        <image class="ico-step" src="/static/assets/steps/step-03-read-aloud.png" mode="aspectFit" />
+        <text class="field-title">3. 开口跟读</text>
+      </view>
+      <view wx:if="{{bodyLines.length === 0}}" class="muted small">保存后这里显示句子</view>
+      <block wx:else>
+        <view
+          wx:for="{{bodyLines}}"
+          wx:key="idx"
+          wx:for-item="line"
+          wx:for-index="idx"
+          class="line {{currentLine === idx ? 'current' : ''}}"
+          bindtap="onLineTap"
+          data-idx="{{idx}}"
+        >
+          <text>{{idx + 1}}. {{line}}</text>
+        </view>
+      </block>
+      <view class="btn-row">
+        <button class="btn btn-pink wide btn-has-ico" bindtap="onReadLineByLine" disabled="{{readLineDisabled}}">
+          <view class="btn-inner">
+            <image class="btn-ico" src="/static/assets/icons/icon-read-aloud.png" mode="aspectFit" />
+            <text>逐行跟读</text>
+          </view>
+        </button>
+      </view>
+      <view class="btn-row">
+        <button class="btn btn-yellow wide btn-has-ico" bindtap="onStopRead" disabled="{{stopReadDisabled}}">
+          <view class="btn-inner">
+            <image class="btn-ico" src="/static/assets/icons/icon-pause.png" mode="aspectFit" />
+            <text>停止跟读</text>
+          </view>
+        </button>
+      </view>
+      <text class="help">打卡须「逐行跟读」：跟着音频大声念完一整遍。</text>
+      <view class="status-read" wx:if="{{readStatusText}}">{{readStatusText}}</view>
+    </view>
+
+    <view class="card">
+      <view class="field-title-row">
+        <image class="ico-step" src="/static/assets/steps/step-04-checkin-success.png" mode="aspectFit" />
+        <text class="field-title">4. 打卡</text>
+      </view>
+      <text class="help">上面开口跟读整遍完成后，按钮会亮。</text>
+      <button class="btn btn-yellow wide btn-has-ico" bindtap="onCheckin" disabled="{{checkinDisabled}}">
+        <view class="btn-inner">
+          <image class="btn-ico" src="/static/assets/icons/icon-checkin.png" mode="aspectFit" />
+          <text>打卡</text>
+        </view>
+      </button>
+      <view class="checkin-status {{checkinTone}}">{{checkinStatusText}}</view>
+    </view>
+
+    <view class="card card-wall">
+      <view class="field-title-row">
+        <image class="ico-field" src="/static/assets/icons/icon-star.png" mode="aspectFit" />
+        <text class="field-title">5. 打卡墙</text>
+      </view>
+      <text class="help">点某一天的照片，复习那天的课文、跟读；上面各步会换成那一天的内容。</text>
+      <view class="day-pill-row" wx:if="{{daySummaryShow}}">
+        <text class="day-pill-date">{{daySummaryDate}}</text>
+        <text wx:if="{{dayStarCount > 0}}" class="day-pill-stars">{{dayStarsDisplay}}</text>
+        <text wx:else class="day-pill-nostar">未打卡</text>
+      </view>
+
+      <text class="wall-subtitle">本周</text>
+      <view wx:if="{{weekWallEmpty}}" class="week-wall-fallback"><text class="week-wall-fallback-star">☆</text></view>
+      <scroll-view wx:else scroll-x class="week-wall-scroll" enable-flex="true" show-scrollbar="{{false}}">
+        <view class="week-wall-row">
+          <view
+            wx:for="{{weekWallItems}}"
+            wx:key="key"
+            class="week-wall-card {{item.selected ? 'selected' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onPickDay"
+          >
+            <view class="week-wall-head">
+              <text class="week-wall-line1">{{item.line1}}</text>
+              <text wx:if="{{item.starsText}}" class="week-wall-stars-inline">{{item.starsText}}</text>
+            </view>
+            <view class="week-wall-shot">
+              <image wx:if="{{item.imageData}}" class="week-wall-img" src="{{item.imageData}}" mode="aspectFill" />
+              <view wx:else class="week-wall-placeholder week-wall-ph-{{item.placeholderStar}}"><text>☆</text></view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <text class="wall-subtitle wall-subtitle--hist">历史记录</text>
+      <text class="help wall-hist-help">与上面「本周」同一天不会重复出现；这里最多列 3 条更早的。需要完整列表请点下面按钮。</text>
+      <scroll-view wx:if="{{historyPreview.length}}" scroll-y class="history-scroll history-scroll--preview" show-scrollbar="{{false}}">
+        <view
+          wx:for="{{historyPreview}}"
+          wx:key="key"
+          class="history-row"
+          data-key="{{item.key}}"
+          bindtap="onPickDay"
+        >
+          <view class="history-thumb-wrap">
+            <image wx:if="{{item.thumb}}" class="history-thumb" src="{{item.thumb}}" mode="aspectFill" />
+            <view wx:else class="history-thumb history-thumb--empty"><view class="history-emoji">📖</view></view>
+          </view>
+          <view class="history-meta">
+            <text class="history-date">{{item.dateLine}}</text>
+            <text wx:if="{{item.checked}}" class="history-badge">已打卡</text>
+          </view>
+        </view>
+      </scroll-view>
+      <text wx:if="{{historyWeekDedupOnly}}" class="week-dedup-hint">这几天的记录已经在上面「本周」卡片里啦；更早的日期请点下面「打开历史记录页」。</text>
+      <view
+        wx:if="{{historyShowFullBtn}}"
+        class="btn btn-outline wall-more-btn"
+        hover-class="wall-more-btn-hover"
+        hover-stay-time="80"
+        catchtap="goHistoryPage"
+      >
+        <view class="btn-inner">
+          <text>打开历史记录页{{historyMoreCount > 0 ? '（还可看更多）' : ''}}</text>
+        </view>
+      </view>
+      <text wx:if="{{historyMoreCount > 0}}" class="wall-more-count-hint">预览外还有 {{historyMoreCount}} 条，在历史页里按日期点开复习。</text>
+      <text wx:if="{{!historyShowFullBtn}}" class="muted wall-empty-hist">还没有历史记录，保存课文或打卡后会出现～</text>
+    </view>
+
+    <!-- 主视觉移至末尾：首屏直达步骤与操作；图作收尾品牌区（图上自带文案） -->
+    <view class="hero-tail">
+      <view class="hero-visual hero-visual--tail">
+        <image
+          class="hero-img"
+          src="/static/assets/hero/hero-main-poster.webp"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="mask mask-reward" wx:if="{{rewardVisible}}" bindtap="onCloseReward">
+  <view class="reward reward-pop" catchtap="noop">
+    <text class="reward-title">打卡成功</text>
+    <text class="reward-visual">{{rewardVisualText}}</text>
+    <text class="reward-msg">{{rewardText}}</text>
+    <button class="btn btn-pink reward-btn-ok" bindtap="onCloseReward">好</button>
+  </view>
+</view>

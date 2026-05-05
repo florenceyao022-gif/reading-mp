@@ -1,0 +1,4 @@
+{
+  "desc": "朗读打卡原生版",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

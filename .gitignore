@@ -1,0 +1,10 @@
+# 本地密钥与私有配置（勿提交公开仓库）
+config.js
+.env
+.env.*
+project.private.config.json
+
+# 云函数依赖在云端安装或本地 npm install
+cloudfunctions/**/node_modules/
+
+.DS_Store

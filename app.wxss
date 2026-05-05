@@ -1,0 +1,23 @@
+/**
+ * 正文：霞鹜文楷 Lite（LXGW WenKai Lite）；按钮与原生 button：阿里巴巴普惠体（子集）。
+ * 设计稿约 22px → 750 宽下用 44rpx；行高 1.6；字间距约 1px → 2rpx。
+ */
+page {
+  background: #fef8f0;
+  color: #3d3529;
+  font-size: 44rpx;
+  line-height: 1.6;
+  letter-spacing: 2rpx;
+  font-family: "LXGW WenKai Lite", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
+
+  /**
+   * UI 图标统一边长（rpx）：按钮内 PNG/WebP、小节标题旁配图、打卡墙标题图标、
+   * emoji 占位格、历史列表缩略图方格 — 一律同值，避免「有的大有的小」。
+   * 仅 children 识别图形时需要整体放大/缩小，改这里一处即可。
+   */
+  --reading-ui-icon: 96rpx;
+}
+
+button {
+  font-family: "Alibaba PuHuiTi 2.0", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}

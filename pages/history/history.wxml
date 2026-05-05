@@ -1,0 +1,22 @@
+<scroll-view class="page-hist" scroll-y show-scrollbar="{{false}}">
+  <view class="hist-inner">
+    <text class="hist-hint">从新到旧排列（含本周与更早全部日期）。点一行返回首页并打开那一天，可复习课文、跟读。</text>
+    <view
+      wx:for="{{items}}"
+      wx:key="key"
+      class="hist-row"
+      data-key="{{item.key}}"
+      bindtap="onPick"
+    >
+      <view class="hist-thumb-wrap">
+        <image wx:if="{{item.thumb}}" class="hist-thumb" src="{{item.thumb}}" mode="aspectFill" />
+        <view wx:else class="hist-thumb hist-thumb--empty"><view class="hist-emoji">📖</view></view>
+      </view>
+      <view class="hist-meta">
+        <text class="hist-date">{{item.dateLine}}</text>
+        <text wx:if="{{item.checked}}" class="hist-badge">已打卡</text>
+      </view>
+    </view>
+    <view wx:if="{{!items.length}}" class="hist-empty">还没有历史记录～</view>
+  </view>
+</scroll-view>

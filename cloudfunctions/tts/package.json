@@ -1,0 +1,10 @@
+{
+  "name": "tts",
+  "version": "1.0.0",
+  "description": "豆包 TTS 代理（火山 x-api-key 仅存云函数环境变量）",
+  "main": "index.js",
+  "dependencies": {
+    "undici": "^5.28.4",
+    "wx-server-sdk": "~3.0.1"
+  }
+}

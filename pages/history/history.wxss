@@ -1,0 +1,81 @@
+.page-hist {
+  height: 100vh;
+  box-sizing: border-box;
+  background: #fef8f0;
+}
+
+.hist-inner {
+  padding: 20rpx 24rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.hist-hint {
+  display: block;
+  font-size: 36rpx;
+  color: #6a5f52;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.hist-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 12rpx;
+  margin-bottom: 12rpx;
+  border-radius: 16rpx;
+  border: 4rpx solid #e8cfa3;
+  background: #fffef9;
+  box-sizing: border-box;
+}
+
+.hist-thumb-wrap {
+  flex-shrink: 0;
+}
+
+.hist-thumb {
+  width: var(--reading-ui-icon);
+  height: var(--reading-ui-icon);
+  border-radius: 12rpx;
+  display: block;
+  background: #eee8df;
+}
+
+.hist-thumb--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hist-emoji {
+  font-size: calc(var(--reading-ui-icon) * 0.72);
+  line-height: 1;
+}
+
+.hist-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.hist-date {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #3d3529;
+  font-family: "ZCOOL KuaiLe Subset", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.hist-badge {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #2e6b3a;
+}
+
+.hist-empty {
+  text-align: center;
+  font-size: 30rpx;
+  color: #9a9188;
+  padding: 48rpx 16rpx;
+}

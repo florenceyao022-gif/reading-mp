@@ -1,0 +1,13 @@
+{
+  "cloud": true,
+  "lazyCodeLoading": "requiredComponents",
+  "pages": ["pages/index/index", "pages/history/history"],
+  "window": {
+    "navigationBarTitleText": "朗读打卡",
+    "navigationBarBackgroundColor": "#fef8f0",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fef8f0"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
